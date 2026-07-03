@@ -3858,7 +3858,7 @@ watch "netstat -plan | grep :443 | awk {'print \$5'} | cut -d: -f 1 | sort | uni
 ###### Grab banners from local IPv4 listening ports
 
 ```bash
-netstat -nlt | awk '/^tcp / {n=split($4, a, ":"); print a[n]}' | while read -r port; do echo "" | nc -v -n -w1 127.0.0.1 "$port"; done
+netstat -nlt | awk '$1=="tcp" {n=split($4, a, ":"); p=a[n]; if(p+0==p) print p}' | while read -r port; do echo "" | nc -v -n -w1 127.0.0.1 "$port"; done
 ```
 
 ___
