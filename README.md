@@ -2282,7 +2282,7 @@ ___
 ###### Kill a process running on port
 
 ```bash
-kill -9 $(lsof -i :<port> | awk '{l=$2} END {print l}')
+kill -9 $(lsof -t -i :<port>)
 ```
 
 ___
