@@ -25,3 +25,7 @@
 ## 2024-06-26 - Optimizing ps/grep/awk combinations
 **Learning:** The pipeline `ps auxw | grep '[p]attern' | awk '{print " -p " $2}'` requires three process forks and spawns multiple subshells. It can be significantly sped up by replacing the `ps` and `grep` calls with a native `pgrep` command: `pgrep -f pattern | awk '{print " -p " $1}'`.
 **Action:** Always replace chained process inspections (`ps aux | grep`) with native `pgrep` when trying to kill or trace processes by a pattern. Note that when replacing `awk '$2'`, it should become `awk '$1'` since `pgrep` only outputs the PID.
+
+## 2026-07-06 - Batched Process Execution in find -execdir
+**Learning:** Using `find -execdir bash -c '...' _ {} \;` spawns a new subshell for every matched file, which causes severe performance bottlenecks when operating on large numbers of files.
+**Action:** Replace `-execdir ... \;` with `-execdir bash -c 'for f; do ...; done' _ {} +` to batch arguments into a single bash execution per directory, dramatically improving execution speed.
