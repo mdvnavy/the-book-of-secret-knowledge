@@ -2137,7 +2137,8 @@ find . -not -path '*/\.git*' -type f -print0 | xargs -0 sed -i 's/foo/bar/g'
 ###### Recursively find/replace of a string in directories and file names
 
 ```bash
-find . -depth -name '*test*' -execdir bash -c 'mv -v "$1" "${1//foo/bar}"' _ {} \;
+# Uses '+' to batch files into a single bash execution, reducing subshell overhead
+find . -depth -name '*test*' -execdir bash -c 'for f; do mv -v "$f" "${f//foo/bar}"; done' _ {} +
 ```
 
 ###### Recursively find suid executables
