@@ -25,3 +25,7 @@
 ## 2024-06-26 - Optimizing ps/grep/awk combinations
 **Learning:** The pipeline `ps auxw | grep '[p]attern' | awk '{print " -p " $2}'` requires three process forks and spawns multiple subshells. It can be significantly sped up by replacing the `ps` and `grep` calls with a native `pgrep` command: `pgrep -f pattern | awk '{print " -p " $1}'`.
 **Action:** Always replace chained process inspections (`ps aux | grep`) with native `pgrep` when trying to kill or trace processes by a pattern. Note that when replacing `awk '$2'`, it should become `awk '$1'` since `pgrep` only outputs the PID.
+
+## 2024-07-17 - Optimize find -execdir recursive renames
+**Learning:** The pipeline `find . -depth -name '*test*' -execdir bash -c 'mv -v "$1" "${1//foo/bar}"' _ {} \;` executes a new bash process for every matched file, which results in significant overhead for large directories.
+**Action:** When performing complex file operations with `find` that require bash string manipulation, avoid using `\;` with `-execdir` or `-exec`. Instead, replace the single argument placeholder `"$1"` with a loop `for f; do ... done` inside the bash string and use `+` to batch the file names, drastically improving performance by eliminating redundant subshell forks per file.
