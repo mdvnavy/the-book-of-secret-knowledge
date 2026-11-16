@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Bombas fonts specimen</title><style>
+@font-face{font-family:Conforto;src:url(https://bombas.com/_next/static/immutable/media/Conforto_Bold-s.p.2het87tl828qc.woff2) format("woff2");font-weight:800}
+@font-face{font-family:Cabrio;src:url(https://bombas.com/_next/static/immutable/media/Cabrio_Poster-s.p.25-v89-xrk77g.woff2) format("woff2");font-weight:800}
+@font-face{font-family:Decoy;src:url(https://bombas.com/_next/static/immutable/media/Decoy_Light-s.p.2n4z06yg72ciz.woff2) format("woff2");font-weight:300}
+body{margin:0;background:#EEF3F4;font-family:Arial,sans-serif}
+.sec{padding:44px 60px 34px;border-bottom:2px solid #d8dee2}
+.lab{font-size:19px;letter-spacing:3px;color:#345D6B;margin-bottom:14px}
+.st{font-weight:bold}
+.w{color:#172A35;line-height:1.04}
+.conforto{font-family:Conforto,Arial}.cabrio{font-family:Cabrio,Arial}.decoy{font-family:Decoy,Arial}
+.bash{font-size:150px}.cult{font-size:104px}
+</style></head><body>
+<div class="sec"><div class="lab">CONFORTO BOLD (BOMBAS BODY FONT) - <span class="st" id="s1">CHECKING</span></div><div class="w conforto bash">BASH</div><div class="w conforto cult">CULTIVATED</div></div>
+<div class="sec"><div class="lab">CABRIO POSTER (BOMBAS DISPLAY FONT) - <span class="st" id="s2">CHECKING</span></div><div class="w cabrio bash">BASH</div><div class="w cabrio cult">CULTIVATED</div></div>
+<div class="sec"><div class="lab">DECOY LIGHT (BOMBAS SERIF ACCENT) - <span class="st" id="s3">CHECKING</span></div><div class="w decoy bash">BASH</div><div class="w decoy cult">CULTIVATED</div></div>
+<script>
+async function chk(fam, weight, id){
+  const el = document.getElementById(id);
+  try{
+    await Promise.race([
+      document.fonts.load(weight + ' 40px ' + fam, 'BASH'),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 6000))
+    ]);
+    el.textContent = document.fonts.check(weight + ' 40px ' + fam) ? 'FONT LOADED' : 'FALLBACK FONT SHOWN';
+  }catch(e){ el.textContent = 'FONT FAILED TO LOAD'; }
+}
+Promise.all([chk('Conforto','800','s1'), chk('Cabrio','800','s2'), chk('Decoy','300','s3')]).then(() => { document.title = 'SPECIMEN READY'; });
+</script></body></html>
